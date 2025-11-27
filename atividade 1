@@ -1,0 +1,53 @@
+fun main() {
+    // 1. Inicializa uma lista mutável para armazenar os nomes dos estudantes.
+    val estudantesCadastrados = mutableListOf<String>()
+
+    println("--- Cadastro de Estudantes ---")
+    println("Digite o nome de cada estudante. Para encerrar e ver a lista, digite 'PARE'.")
+    println("------------------------------")
+
+    // 2. Loop principal que continua até ser explicitamente interrompido (com 'break').
+    while (true) {
+        print("Nome do estudante (ou PARE para finalizar): ")
+        
+        // Lê a entrada do usuário e a converte para maiúsculas para facilitar a verificação.
+        val entrada = readLine()?.trim() ?: ""
+
+        // 3. Verifica se o usuário digitou "PARE".
+        if (entrada.equals("PARE", ignoreCase = true)) {
+            break // Sai do loop 'while(true)'.
+        }
+        
+        // 4. Se a entrada não estiver vazia, adiciona o nome à lista.
+        if (entrada.isNotBlank()) {
+            estudantesCadastrados.add(entrada)
+            println("Estudante **$entrada** cadastrado com sucesso.")
+        } else {
+            println("Por favor, digite um nome válido ou 'PARE' para sair.")
+        }
+    }
+
+    // 5. Exibe os resultados após o loop ser encerrado.
+    exibirResultados(estudantesCadastrados)
+}
+
+/**
+ * Função para exibir a quantidade de estudantes cadastrados e a lista completa.
+ */
+fun exibirResultados(lista: List<String>) {
+    println("\n--- Resultados do Cadastro ---")
+
+    val quantidade = lista.size
+    println("Quantidade total de estudantes cadastrados: **$quantidade**")
+
+    if (quantidade > 0) {
+        println("\nLista de Estudantes Cadastrados:")
+        // Usa um loop forEachIndexed para exibir o número e o nome de cada estudante.
+        lista.forEachIndexed { index, nome ->
+            println("${index + 1}. $nome")
+        }
+    } else {
+        println("Nenhum estudante foi cadastrado.")
+    }
+    println("------------------------------")
+}
