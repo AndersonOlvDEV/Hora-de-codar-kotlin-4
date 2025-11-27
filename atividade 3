@@ -1,0 +1,44 @@
+fun main() {
+    // 1. Cria uma lista MUTÁVEL de frutas. 
+    // Precisamos de uma lista mutável (mutableListOf) para poder remover itens.
+    val frutas = mutableListOf("Maçã", "Banana", "Laranja", "Morango", "Uva", "Pera")
+
+    println("--- Gerenciador de Lista de Frutas ---")
+
+    // Loop principal: continua enquanto a lista de frutas não estiver vazia.
+    while (frutas.isNotEmpty()) {
+        
+        // Exibe a lista atual de frutas.
+        println("\nFrutas disponíveis na lista: **${frutas.joinToString(", ")}**")
+        println("Total de frutas restantes: ${frutas.size}")
+        
+        print("Digite o nome de uma fruta para remover: ")
+        
+        // Lê a entrada do usuário e normaliza (remove espaços e converte para minúsculas)
+        val entradaUsuario = readLine()?.trim()
+        
+        // Verifica se a entrada não é nula/vazia
+        if (!entradaUsuario.isNullOrBlank()) {
+            val frutaParaRemover = entradaUsuario.toLowerCase()
+            
+            // 2. Procura e remove a fruta (usando a normalização)
+            // O find remove-se-á a primeira ocorrência do elemento na lista.
+            val frutaEncontrada = frutas.find { it.toLowerCase() == frutaParaRemover }
+
+            if (frutaEncontrada != null) {
+                // Remove a fruta exata (com a capitalização original)
+                frutas.remove(frutaEncontrada)
+                println("✅ Fruta **${frutaEncontrada}** foi retirada da lista.")
+            } else {
+                println("❌ Fruta **$entradaUsuario** indisponível no nosso mercado.")
+            }
+        } else {
+            println("⚠️ Por favor, digite um nome de fruta válido.")
+        }
+    }
+
+    // 3. Condição de saída: o loop termina quando a lista está vazia.
+    println("\n==================================")
+    println("**Lista de compras finalizada**")
+    println("==================================")
+}
