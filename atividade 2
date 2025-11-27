@@ -1,0 +1,40 @@
+fun main() {
+    // 1. Cria uma lista imutável (Array/List) de planetas.
+    // Usamos listOf() em Kotlin que é uma implementação de List, mais comum que Array para este uso.
+    val planetas = listOf("Terra", "Marte", "Plutão", "Vênus", "Júpiter", "Saturno")
+
+    println("--- Verificação de Planetas ---")
+    println("Planetas na lista: ${planetas.joinToString()}")
+    println("------------------------------")
+    
+    // 2. Solicita o nome do planeta ao usuário.
+    print("Digite o nome de um planeta para verificar se ele está na lista: ")
+    
+    // Lê a entrada do usuário e faz um tratamento inicial.
+    // .trim() remove espaços em branco extras no início/fim.
+    val entradaUsuario = readLine()?.trim()
+    
+    // Verifica se a entrada do usuário não é nula (foi digitada) e não está vazia.
+    if (!entradaUsuario.isNullOrBlank()) {
+        
+        // 3. Normaliza a entrada para a verificação: 
+        // Converte para letras maiúsculas/minúsculas para que "terra" e "Terra" sejam tratados como iguais.
+        val planetaDigitado = entradaUsuario.toLowerCase()
+        
+        // 4. Normaliza a lista para a verificação.
+        // Cria uma nova lista com todos os nomes em minúsculas para comparação precisa.
+        val planetasEmMinusculas = planetas.map { it.toLowerCase() }
+        
+        // 5. Verifica se o planeta está na lista normalizada usando o operador 'in'.
+        if (planetasEmMinusculas.contains(planetaDigitado)) {
+            // Se estiver na lista.
+            println("\n✅ O planeta **$entradaUsuario** está na lista de planetas cadastrados!")
+        } else {
+            // Se não estiver na lista.
+            println("\n❌ O planeta **$entradaUsuario** **NÃO** está na lista de planetas cadastrados.")
+        }
+    } else {
+        // Se o usuário não digitou nada.
+        println("\n⚠️ Nenhuma entrada foi fornecida. Por favor, tente novamente digitando o nome de um planeta.")
+    }
+}
